@@ -1,89 +1,61 @@
-# بدن‌نامه 🫀 — اطلس سه‌بعدی آناتومی بدن انسان (فارسی)
+**English** | [فارسی](README.fa.md)
 
+<div dir="ltr">
 
-سایتی کامل، فارسی و راست‌چین برای یادگیری آناتومی — با **مدل سه‌بعدی واقعی بدن انسان**، کاوشگر مغز، جزئیات عمیق هر عضو و بانک سوال.
+# Badannameh 🫀 — Interactive 3D Human Anatomy Atlas (Persian)
 
-**نمونه زنده:** https://mehrshad22020.github.io/badannameh/
+![Live demo](https://img.shields.io/badge/Live_demo-GitHub_Pages-2ea44f)
+![Code license](https://img.shields.io/badge/Code_License-MIT-blue)
 
-## ▶️ اجرا
+**Badannameh** is a complete Persian-language, right-to-left anatomy learning site built around a **real 3D human body model** — the BodyParts3D atlas with 2,234 anatomical meshes — plus a brain explorer, deep dives into each organ, 2D diagrams, and a quiz bank. No frameworks, no build step: plain JavaScript and Three.js.
+
+🔗 **Live demo:** [mehrshad22020.github.io/badannameh](https://mehrshad22020.github.io/badannameh/)
+
+> The UI is entirely in Persian (RTL). The 3D model itself is interactive regardless of language — rotate, zoom, and click any structure.
+
+<!-- TODO: add a demo GIF here — e.g. ![](.github/demo.gif) -->
+
+## ✨ Features
+
+| | |
+|---|---|
+| 🧬 **Real 3D model** | BodyParts3D atlas — 2,234 anatomical meshes; rotate, zoom, pan, click any structure |
+| 🎯 **Isolate & explode** | Selected structures detach from the body; layer-explosion slider; tidy grid layout mode |
+| 🧠 **Brain explorer** | Thalamus, hippocampus, amygdala, cerebellum… genuinely separable in 3D + 2D views |
+| ♀ ♂ **Female & male** | Sex toggle + a detailed female reproductive system section (10 parts) |
+| 🔍 **Smart search** | Type "قلب" (heart) → every 3D heart part detaches and opens with a Persian description |
+| 🔬 **Real content** | Persian descriptions, component lists, and clinical notes for named atlas structures |
+| 📝 **Quiz** | 75 categorized questions with answer explanations and score history |
+| ⚡ **Performance** | Conditional per-system rendering, switchable quality, markers for small parts |
+
+## 🛠 How it's built
+
+- **Vanilla JavaScript, no framework** — a tiny router drives the pages (`js/app.js`)
+- **Three.js** engine (`js/v3d.js`) with a custom binary atlas loader, per-part state shaders, raycast picking, isolate/explode/grid modes
+- **Content as data** — organs, brain structures, glossary, and quiz live in `js/data-*.js` modules; adding a description means adding one object
+- **2D diagrams** as inline SVG strings (`js/svg-*.js`)
+- **Self-hosting** — a deploy script for nginx + Let's Encrypt is included under `deploy/`
+
+## ▶️ Run locally
 
 ```bash
 git clone https://github.com/mehrshad22020/badannameh.git
 cd badannameh
 python -m http.server 8080
-# http://localhost:8080
+# open http://localhost:8080
 ```
 
-(نمای سه‌بعدی به سرور محلی نیاز دارد؛ فایل‌های مدل با fetch خوانده می‌شوند.)
+The 3D view needs a local server — the model files are loaded with `fetch`.
 
-## ✨ امکانات
+## 📜 License & credits
 
-| بخش | توضیح |
-|---|---|
-| 🧬 مدل سه‌بعدی واقعی | آتلاس **BodyParts3D** — ۲۲۳۴ مش آناتومیک واقعی؛ چرخش، زوم، پن، کلیک روی هر ساختار |
-| 🎯 جداسازی و انفجار | ساختار انتخابی جدا می‌شود؛ اسلایدر انفجار لایه‌ها؛ **چیدمان اجزا** در گرید مرتب |
-| 🧠 کاوشگر مغز | تالاموس، هیپوکامپ، آمیگدال، مخچه و… واقعاً سه‌بعدی و جداشدنی + نماهای 2D |
-| ♀ ♂ زن و مرد | کلید جنسیت + بخش تفصیلی دستگاه تولیدمثل زنانه (۱۰ بخش با اجزا) |
-| 🔍 جستجوی هوشمند | تایپ «قلب» → همه‌ی قطعات سه‌بعدی قلب جداشده و با شرح فارسی باز می‌شوند |
-| 🔬 توضیحات واقعی | شرح فارسی + اجزا + نکات + نگاه بالینی برای اندام‌ها و ساختارهای نام‌دار آتلاس |
-| 📝 آزمون | ۷۵ سوال دسته‌بندی‌شده با توضیح پاسخ و رکورد |
-| ⚡ بهینه‌سازی | رندر شرطی دستگاه‌ها، کیفیت قابل تغییر، مارکر قطعات ریز |
+- **Code:** MIT — see [LICENSE](LICENSE)
+- **3D model data:** [BodyParts3D](https://lifesciencedb.jp/bp3d/) © DBCLS — CC-BY 4.0
+- **Illustrations:** Blausen Medical (CC-BY 3.0) and Gray's Anatomy plates (Public Domain) — full list in `assets/img/CREDITS.md`
+- **Fonts:** Vazirmatn, Lalezar, Space Grotesk (OFL, via CDN)
 
-## 🛠 توسعه (برای مشارکت‌کنندگان)
+## ⚠️ Disclaimer
 
-ساختار کد در [README فنی](#-ساختار) پایین آمده. خلاصه:
+Badannameh is a public educational resource and is not a substitute for academic textbooks or medical advice.
 
-- `js/v3d.js` — موتور Three.js: لودر باینری آتلاس، shader وضعیت هر قطعه، picking، جداسازی/انفجار/چیدمان
-- `js/data-*.js` — محتوای فارسی (دستگاه‌ها، مغز، واژه‌نامه، زنانه، سوالات) — **اضافه‌کردن توضیح جدید = اضافه‌کردن یک آبجکت**
-- `js/svg-*.js` — نمودارهای 2D (فرمت: رشته‌ی SVG با `data-organ`/`data-part`)
-- `js/app.js` — روتر و صفحات (بدون فریم‌ورک)
-
-**قواعد:** فارسی روان با نیم‌فاصله‌ی درست · ارجاع‌های `figure` باید در `FIGS` موجود باشند · تست دستی قبل از پوش · لایسنس assets را نقض نکنید.
-
-## 🚀 استقرار روی سرور ایران (blog.doroodapp.ir)
-
-روی خود سرور (دسترسی root):
-
-```bash
-bash <(curl -s https://raw.githubusercontent.com/mehrshad22020/badannameh/main/deploy/deploy-iran.sh)
-```
-
-یا:
-
-```bash
-git clone https://github.com/mehrshad22020/badannameh.git /tmp/badannameh-src
-bash /tmp/badannameh-src/deploy/deploy-iran.sh
-```
-
-اسکریپت: کلون از گیت‌هاب → کپی به `/var/www/badannameh` → nginx برای `blog.doroodapp.ir` → certbot. به‌روزرسانی بعدی = اجرای دوباره.
-
-## 📜 منابع و لایسنس
-
-- **مدل سه‌بعدی**: [BodyParts3D](https://lifesciencedb.jp/bp3d/) © DBCLS — **CC-BY 4.0**
-- **تصاویر**: Blausen Medical (CC-BY 3.0) و Gray's Anatomy (PD) — فهرست: `assets/img/CREDITS.md`
-- **کد**: MIT — فایل [LICENSE](LICENSE)
-- **فونت**: Vazirmatn، Lalezar، Space Grotesk (CDN)
-
-## 📁 ساختار
-
-```
-anatomy-fa/
-├── index.html          ← صفحه اصلی (importmap سه‌بعدی)
-├── css/style.css       ← پالت «آبی اعتماد» (تم روشن رسمی)
-├── assets/models/      ← آتلاس باینری واقعی (atlas.json + 15 chunk)
-├── assets/img/         ← تصاویر تشریحی + manifest.json + CREDITS.md
-├── deploy/             ← استقرار سرور ایران (nginx + اسکریپت)
-└── js/
-    ├── v3d.js              ← موتور Three.js
-    ├── data-fa-names.js    ← واژه‌نامه + توضیحات ساختارهای آتلاس
-    ├── data-female.js      ← دستگاه تولیدمثل زنانه (تفصیلی)
-    ├── data-systems-*.js   ← شرح فارسی ۱۱ دستگاه
-    ├── data-brain.js       ← ۲۹ ساختار مغز
-    ├── data-quiz.js        ← ۷۵ سوال
-    ├── svg-*.js            ← نمودارهای 2D
-    └── app.js              ← منطق برنامه
-```
-
-## ⚠️ یادآوری
-
-منبع آموزشی عمومی است و جایگزین کتاب دانشگاهی یا توصیه پزشک نیست.
+</div>
